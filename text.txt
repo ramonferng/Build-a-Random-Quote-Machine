@@ -1,0 +1,93 @@
+const QUOTES = [
+  { text: "Life is what happens when you're busy making other plans.", author: "John Lennon" },
+  { text: "The purpose of our lives is to be happy.", author: "Dalai Lama" },
+  { text: "Get busy living or get busy dying.", author: "Stephen King" },
+  { text: "You only live once, but if you do it right, once is enough.", author: "Mae West" },
+  { text: "If you want to live a happy life, tie it to a goal, not to people or things.", author: "Albert Einstein" }
+];
+
+function getRandomQuote() {
+  return QUOTES[Math.floor(Math.random() * QUOTES.length)];
+}
+
+function App() {
+  const [quote, setQuote] = React.useState(getRandomQuote());
+
+  const newQuote = () => {
+    setQuote(getRandomQuote());
+  };
+
+  return (
+    <div id="quote-box" style={styles.container}>
+      <p id="text" style={styles.text}>
+        "{quote.text}"
+      </p>
+
+      <p id="author" style={styles.author}>
+        – {quote.author}
+      </p>
+
+      <div style={styles.buttons}>
+        <a
+          id="tweet-quote"
+          href={`https://twitter.com/intent/tweet?text="${quote.text}" - ${quote.author}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={styles.tweet}
+        >
+          Tweet
+        </a>
+
+        <button
+          id="new-quote"
+          onClick={newQuote}
+          style={styles.button}
+        >
+          New Quote
+        </button>
+      </div>
+    </div>
+  );
+}
+
+const styles = {
+  container: {
+    maxWidth: "600px",
+    margin: "200px auto",
+    padding: "20px",
+    borderRadius: "10px",
+    background: "#fff",
+    textAlign: "center",
+    boxShadow: "0 0 15px rgba(0,0,0,0.2)"
+  },
+  text: {
+    fontSize: "1.6em",
+    marginBottom: "10px",
+    fontWeight: "bold"
+  },
+  author: {
+    fontSize: "1.2em",
+    marginBottom: "20px",
+    color: "#555"
+  },
+  buttons: {
+    display: "flex",
+    justifyContent: "space-between"
+  },
+  tweet: {
+    background: "#1DA1F2",
+    color: "white",
+    padding: "10px 15px",
+    borderRadius: "5px",
+    textDecoration: "none"
+  },
+  button: {
+    padding: "10px 15px",
+    background: "purple",
+    color: "white",
+    border: "none",
+    borderRadius: "5px"
+  }
+};
+
+ReactDOM.render(<App />, document.getElementById("root"));
